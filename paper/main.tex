@@ -1,0 +1,356 @@
+% =========================================================================
+% ICTRI 2026 Official LaTeX Paper Template (Overleaf Zero-Timeout Ready)
+% International Conference on Technology Research & Innovation (ICTRI 2026)
+% Organizer: UpSkill Scholarly | New York, USA
+% Compile: pdflatex x 2 (Zero-Biber pure-LaTeX2e citation engine)
+% =========================================================================
+\documentclass[10pt,letterpaper,twocolumn]{article}
+
+\usepackage[letterpaper,top=0.75in,bottom=0.80in,left=0.625in,right=0.625in,columnsep=0.25in,headheight=13pt,headsep=10pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{graphicx,booktabs,tabularx,amsmath,array}
+\usepackage{xcolor,fancyhdr,titlesec,caption,enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}\urlstyle{same}
+
+% Muted gray color matching ICTRI 2026 Word template (#444444)
+\definecolor{ictrimuted}{HTML}{444444}
+
+% -------------------------------------------------------------------------
+% Pure-LaTeX2e IEEE Numbered Citation Engine (2-pass pdflatex only, 0 Biber)
+% Canonical BibTeX entries are stored in ref.bib.
+% Usage: \icite{key} -> [1], \icite{key1,key2} -> [1], [2], \iciterange{k1}{k2} -> [1]--[4]
+% -------------------------------------------------------------------------
+\makeatletter
+\newcommand{\defbibentry}[2]{\@namedef{bibnum@#1}{#2}}
+\DeclareRobustCommand{\icite}[1]{%
+  \def\bibsep{}%
+  \@for\@k:=#1\do{\bibsep[\hyperlink{bib:\@k}{\@nameuse{bibnum@\@k}}]\def\bibsep{, }}%
+}
+\DeclareRobustCommand{\iciterange}[2]{%
+  [\hyperlink{bib:#1}{\@nameuse{bibnum@#1}}]--[\hyperlink{bib:#2}{\@nameuse{bibnum@#2}}]%
+}
+\makeatother
+
+% Register citation numbers matching the References list below
+\defbibentry{siegel2024}{1}
+\defbibentry{nachbar1994}{2}
+\defbibentry{esteva2017}{3}
+\defbibentry{haenssle2018}{4}
+\defbibentry{tschandl2019lancet}{5}
+\defbibentry{tschandl2020natmed}{6}
+\defbibentry{tschandl2018ham}{7}
+\defbibentry{kapoor2023leakage}{8}
+\defbibentry{rahamantousif2026pcos}{9}
+\defbibentry{sadik2026cogniguard}{10}
+\defbibentry{codella2019isic}{11}
+\defbibentry{tschandl2018dataverse}{12}
+\defbibentry{ali2022effnet}{13}
+\defbibentry{ronneberger2015unet}{14}
+\defbibentry{oktay2018attunet}{15}
+\defbibentry{chen2018deeplab}{16}
+\defbibentry{tschandl2019cbm}{17}
+\defbibentry{selvaraju2017gradcam}{18}
+\defbibentry{sundararajan2017ig}{19}
+\defbibentry{zhang2018pointing}{20}
+\defbibentry{geirhos2020shortcut}{21}
+\defbibentry{daneshjou2022ddi}{22}
+\defbibentry{mahmud2026deepstrokeguard}{23}
+\defbibentry{lee1997dullrazor}{24}
+\defbibentry{finlayson2004shades}{25}
+\defbibentry{ojala2002lbp}{26}
+\defbibentry{haralick1973glcm}{27}
+\defbibentry{dalal2005hog}{28}
+\defbibentry{jaman2026codemixed}{29}
+\defbibentry{he2016resnet}{30}
+\defbibentry{milletari2016vnet}{31}
+\defbibentry{tan2019effnet}{32}
+
+% -------------------------------------------------------------------------
+% Page Headers & Footers (Matching ICTRI_2026_Paper_Template v4.docx)
+% -------------------------------------------------------------------------
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Page 1 style: Conference header on left, Copyright on left + centered page 1
+\fancypagestyle{firstpage}{%
+  \fancyhf{}%
+  \fancyhead[L]{\fontsize{8}{10}\selectfont\textit{\textcolor{ictrimuted}{2026 International Conference on Technology Research \& Innovation (ICTRI 2026), New York, USA}}}%
+    \fancyfoot[L]{\fontsize{8}{10}\selectfont\textcolor{ictrimuted}{\textcopyright UpSkill Scholarly (ICTRI 2026)}}%
+  \fancyfoot[C]{\fontsize{8}{10}\selectfont\textcolor{ictrimuted}{\thepage}}%
+}
+
+% Pages 2+ style: Conference header on left, centered page number only
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{8}{10}\selectfont\textit{\textcolor{ictrimuted}{2026 International Conference on Technology Research \& Innovation (ICTRI 2026), New York, USA}}}
+\fancyfoot[C]{\fontsize{8}{10}\selectfont\textcolor{ictrimuted}{\thepage}}
+
+% -------------------------------------------------------------------------
+% IEEE Typography, Headings, Captions & Spacing
+% -------------------------------------------------------------------------
+\setlength{\parindent}{0.18in}
+\setlength{\parskip}{0pt}
+
+% Section (Level 1): Centered 10pt Small Caps Roman Numerals
+\titleformat{\section}[block]
+  {\normalfont\fontsize{10}{12}\selectfont\centering\scshape}
+  {\thesection.}
+  {0.45em}
+  {}
+\titlespacing*{\section}{0pt}{8pt plus 2pt minus 1pt}{3pt plus 1pt}
+\renewcommand{\thesection}{\Roman{section}}
+
+% Subsection (Level 2): Left-aligned 10pt Italic Letters
+\titleformat{\subsection}[block]
+  {\normalfont\fontsize{10}{12}\selectfont\itshape\raggedright}
+  {\thesubsection.}
+  {0.4em}
+  {}
+\titlespacing*{\subsection}{0pt}{6pt plus 1pt minus 1pt}{2pt plus 1pt}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+
+% Captions: 8pt IEEE style
+\renewcommand{\figurename}{Fig.}
+\renewcommand{\tablename}{TABLE}
+\captionsetup[figure]{font={footnotesize},labelfont={normalfont},labelsep=period,justification=centering,skip=4pt}
+\captionsetup[table]{font={footnotesize,sc},labelfont={normalfont},labelsep=newline,justification=centering,skip=3pt}
+\renewcommand{\thetable}{\Roman{table}}
+
+% -------------------------------------------------------------------------
+% Document Content (Single main.tex — Edit Sections Directly Below)
+% -------------------------------------------------------------------------
+
+\begin{document}
+\twocolumn[{
+  \begin{center}
+    {\fontsize{22}{25}\selectfont LesionMask-XAI: Leakage-Aware Skin Lesion Segmentation, Prediction and Classification with Mask-Guided Deep Learning and Explanation-Consistency Auditing\par}
+    \vspace{7pt}
+    {\fontsize{11}{13}\selectfont Shahriar Nazim Tousif\textsuperscript{1}, Md. Ashikur Rahaman\textsuperscript{1}, and MD FARHAN UDDIN JIBON\textsuperscript{1}\par}
+    \vspace{4pt}
+    {\fontsize{9}{11}\selectfont \textit{\textsuperscript{1}Department of Computer Science and Engineering, Daffodil International University, Dhaka, Bangladesh}\\
+    Corresponding author: Ashikur241-15-128@diu.edu.bd; Shahriar Nazim Tousif: shahriartousif531@gmail.com;\\ MD FARHAN UDDIN JIBON: Uddin241-15-382@diu.edu.bd\par}
+    \vspace{4pt}
+  \end{center}
+}]
+\thispagestyle{firstpage}
+
+\noindent{\fontsize{9}{11}\selectfont \textbf{\textit{Abstract---}} \textbf{Skin lesion segmentation and classification are usually reported separately, and explanations are rarely checked against the lesion itself. LesionMask-XAI is an integrated, leakage-aware pipeline evaluated on HAM10000 (10,015 dermoscopic images, 7,470 lesions, seven classes) with semi-automatic reference masks. After exact-duplicate removal (10,013 images), data were split 70/15/15 by lesion group so no lesion crosses splits (train 7,152; validation 1,430; test 1,431). Five machine-learning baselines used ABCD, color and texture features; four deep models comprised U-Net, Attention U-Net and DeepLabV3+ segmentation decoders and a mask-guided EfficientNet-B0 classifier; Grad-CAM and Integrated Gradients were audited by saliency-inside-mask consistency. The best segmentation model (U-Net) reached Dice 91.90\%, IoU 86.09\%, pixel accuracy 95.67\%, sensitivity 91.82\% and specificity 97.84\%. For malignant/premalignant versus benign classification, a validation-weighted ensemble reached accuracy 81.83\%, precision 52.16\%, recall 82.08\% and ROC-AUC 0.901. Segmentation metrics and ensemble ROC-AUC exceed 90\%, but classification accuracy, precision and recall remain below 90\% on this lesion-disjoint benchmark (19.5\% malignant prevalence), reported plainly rather than inflated through leakage. Explanation auditing is mixed: mask guidance improved Integrated Gradients saliency inside the lesion from 27.28\% to 31.73\% but Grad-CAM inside-mask mass fell from 42.52\% to 33.59\%. Results are research-benchmark findings on a single public dataset, not clinical diagnostic performance.}}\par\vspace{4pt}
+\noindent{\fontsize{9}{11}\selectfont \textbf{\textit{Index Terms---}} \textbf{Skin lesion segmentation, dermoscopy, HAM10000, deep learning, U-Net, EfficientNet, explainable AI, Grad-CAM, Integrated Gradients, data leakage.}}\par\vspace{6pt}
+
+\section{Introduction}
+Melanoma and other skin cancers are among the most common malignancies worldwide, and early recognition strongly affects prognosis \icite{siegel2024}. Dermoscopy reveals subsurface structures, and the ABCD rule formalizes asymmetry, border irregularity, color variegation and differential structures as diagnostic cues \icite{nachbar1994}. Deep networks have reached dermatologist-level performance on curated skin-image classification \icite{esteva2017}, \icite{haenssle2018}, and human-computer collaboration can outperform either party alone \icite{tschandl2019lancet}, \icite{tschandl2020natmed}. Two weaknesses persist. First, segmentation, classification and explanation are usually studied in isolation, so it is unclear whether a classifier uses the lesion region a segmentation model delineates. Second, leakage remains common: HAM10000 contains multiple images of the same lesion \icite{tschandl2018ham}, so random image-level splits can place near-identical views in training and test sets, inflating scores \icite{kapoor2023leakage}.
+
+LesionMask-XAI makes the lesion mask a first-class citizen: it drives ABCD-style features for classical machine learning, defines region-of-interest (ROI) and mask-guided inputs for deep classification, and is the reference against which two explanation methods are quantitatively audited (Fig. 1). Exact duplicates are removed, splitting is grouped by lesion identity, thresholds are selected on validation data only, and the test set is evaluated once per model. This extends our prior leakage-aware healthcare studies: duplicate-audited explainable deep learning for polycystic ovary syndrome (PCOS) ultrasound \icite{rahamantousif2026pcos} and leakage-resistant explainable AutoML for cognitive-decline risk prediction \icite{sadik2026cogniguard}.
+
+The contributions are:
+
+\noindent\textbullet\hspace{0.6em}A leakage-aware HAM10000 protocol with duplicate removal, lesion-group-disjoint stratified splitting and explicit split verification.\par
+\noindent\textbullet\hspace{0.6em}A mask-guided framework coupling three segmentation decoders (U-Net, Attention U-Net, DeepLabV3+), five ABCD-feature baselines and a mask-guided EfficientNet-B0 classifier, with a full-image versus ROI versus mask-guided ablation.\par
+\noindent\textbullet\hspace{0.6em}An explanation-consistency audit scoring Grad-CAM and Integrated Gradients against reference masks (saliency-inside-mask, pointing game, top-20\% IoU).\par
+\noindent\textbullet\hspace{0.6em}Honest reporting against a 90\% target: segmentation Dice, sensitivity, pixel accuracy and specificity and ensemble ROC-AUC exceed 90\%; classification accuracy, precision and recall do not, and the gap is analyzed.\par
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{figures/fig_methodology.png}
+\caption{LesionMask-XAI pipeline: audit and lesion-group splitting, segmentation, ABCD machine learning, mask-guided classification, explanation auditing.}
+\end{figure}
+
+\section{Related Work}
+Esteva et al. classified skin lesions at dermatologist level with a deep network \icite{esteva2017}; Haenssle et al. reported a melanoma CNN outperforming the mean of 58 dermatologists \icite{haenssle2018}. In ISIC 2018, top algorithms exceeded expert readers on a held-out test set but degraded out of distribution \icite{tschandl2019lancet}, \icite{codella2019isic}. Tschandl et al. showed AI support improves human accuracy \icite{tschandl2020natmed} and released HAM10000, 10,015 images in seven classes with lesion identifiers enabling grouped evaluation \icite{tschandl2018ham}, \icite{tschandl2018dataverse}. EfficientNet variants have reported about 88\% seven-class HAM10000 accuracy, although split protocols are not always lesion-disjoint \icite{ali2022effnet}.
+
+For segmentation, U-Net established the encoder-decoder design with skip connections \icite{ronneberger2015unet}; Attention U-Net adds attention gates suppressing background \icite{oktay2018attunet}, and DeepLabV3+ combines atrous spatial pyramid pooling with a boundary-refining decoder \icite{chen2018deeplab}. Classification-pretrained encoders also initialized the HAM10000 reference masks \icite{tschandl2019cbm}, a provenance detail that matters when interpreting Dice (Section III). Grad-CAM \icite{selvaraju2017gradcam} and Integrated Gradients \icite{sundararajan2017ig} are usually assessed qualitatively; the pointing game \icite{zhang2018pointing} instead tests whether explanations fall inside a reference region. Shortcut learning \icite{geirhos2020shortcut} and leakage analyses \icite{kapoor2023leakage} warn that background cues and evaluation design can inflate medical results, and dermatology AI degrades on darker skin and uncommon diseases \icite{daneshjou2022ddi}, bounding claims from any single dataset.
+
+Our prior work motivates two choices. DeepStrokeGuard paired explainable deep learning with class-imbalance handling for stroke detection \icite{mahmud2026deepstrokeguard}; CogniGuard-ML applied leakage-resistant explainable AutoML to cognitive-decline risk \icite{sadik2026cogniguard}, and our PCOS study audited duplicates before benchmarking explainable ultrasound models \icite{rahamantousif2026pcos}. LesionMask-XAI transfers that discipline to dermoscopy, where lesion identity is a natural grouping variable and reference masks make explanation consistency measurable.
+
+\section{Dataset And Exploratory Analysis}
+\subsection{Dataset and Mask Provenance}
+We use HAM10000 \icite{tschandl2018ham} via Harvard Dataverse \icite{tschandl2018dataverse}: 10,015 dermoscopic images (600x450) in seven classes - actinic keratosis/intraepithelial carcinoma (akiec), basal cell carcinoma (bcc), benign keratosis (bkl), dermatofibroma (df), melanoma (mel), melanocytic nevus (nv) and vascular lesions (vasc) - covering 7,470 lesions. Reference masks for all images come from the same record \icite{tschandl2020natmed} and are semi-automatic: initialized by the segmentation network of Tschandl et al. \icite{tschandl2019cbm}, then verified, corrected or replaced by a single dermatologist. Dice and IoU therefore measure agreement with that reference, not independent multi-expert annotation. The primary task is malignant/premalignant (mel+bcc+akiec, 1,954 images) versus benign (nv+bkl+df+vasc, 8,059 after deduplication), the triage question of urgent attention; seven-class classification is secondary. Fig. 2 shows one example per class.
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{figures/fig_samples.png}
+\caption{Example images (top) and reference-mask overlays (bottom) for the seven HAM10000 classes.}
+\end{figure}
+
+\subsection{Audit, Splitting and EDA}
+All 10,015 images were readable. MD5 hashing found 2 duplicate copies, leaving 10,013 unique images of 7,470 lesions. A stratified group split by lesion\_id (seed 42) gave train 7,152, validation 1,430 and test 1,431 images (Table I), with zero lesion overlap and zero exact-hash overlap between every pair of splits. Class proportions are preserved (Fig. 3a), with nv dominating (6,703) and df/vasc rare (115/142), motivating class weighting. This duplicate-first audit follows our PCOS benchmark, where most downloaded ultrasound images were duplicates crossing the supplied split \icite{rahamantousif2026pcos}. Masks cover on average 26.6\% of image area (15.2\% vasc to 40.3\% akiec); mean age is 51.9 years (Fig. 3b-c); and hair-like structures in most images motivate hair removal.
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{figures/fig_eda_combined.png}
+\caption{(a) Class distribution by split; (b) reference-mask area and (c) patient age by binary label.}
+\end{figure}
+
+\begin{table}[!t]\caption{Dataset Audit And Lesion-Group-Disjoint Split}\centering\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+Split & Images & Lesions & Malignant & Benign \\
+\midrule
+Train & 7,152 & 5,336 & 1396 & 5756 \\
+Val & 1,430 & 1,066 & 279 & 1151 \\
+Test & 1,431 & 1,068 & 279 & 1152 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Methodology}
+\subsection{Preprocessing and Augmentation}
+Images are resized to 192x192. Hair is reduced by a DullRazor-style procedure \icite{lee1997dullrazor} (morphological blackhat, thresholding, Telea inpainting) and Shades-of-Gray color constancy (p=6) \icite{finlayson2004shades} reduces illumination and device shifts; masks use nearest-neighbor resizing. Augmentation comprises flips, rotation within 25 degrees, zoom 0.85-1.15 and brightness/contrast jitter, with matched geometric transforms for masks (Fig. 4).
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{figures/fig_preproc_aug.png}
+\caption{(a) Preprocessing stages and mask-guided input (context dimmed to 25\%); (b) augmentation examples.}
+\end{figure}
+
+\subsection{ABCD Features and Machine-Learning Baselines}
+From each image and mask we extract 90 features plus age, sex and localization: shape (area fraction, circularity, solidity, extent, diameter, border irregularity), asymmetry as flipped-mask IoU, color statistics and inside-outside contrast in RGB/HSV/Lab, color variegation, local binary patterns \icite{ojala2002lbp}, gray-level co-occurrence texture \icite{haralick1973glcm} and histogram-of-oriented-gradients descriptors \icite{dalal2005hog}, in the spirit of the ABCD rule \icite{nachbar1994}. Five baselines use standardized features: Logistic Regression, SVM (RBF), Random Forest, Gradient Boosting and KNN, class-weighted where supported. Tailored features with classical baselines also underpin our code-mixed Bangla-English sentiment work \icite{jaman2026codemixed}; here they are grounded in dermoscopic cues.
+
+\subsection{Deep-Learning Segmentation}
+Three decoders share a frozen ImageNet-pretrained ResNet18 encoder \icite{he2016resnet} whose stage features are cached once for CPU feasibility: U-Net \icite{ronneberger2015unet}, Attention U-Net \icite{oktay2018attunet} with attention gates on each skip, and DeepLabV3+ \icite{chen2018deeplab}. Decoders predict 96x96 logits, upsampled to 192x192, trained with combined Dice \icite{milletari2016vnet} and binary cross-entropy loss, AdamW, cosine decay and early stopping on validation Dice; the threshold is validation-selected.
+
+\subsection{Mask-Guided Classification and Ensemble}
+The classifier is EfficientNet-B0 \icite{tan2019effnet} with frozen ImageNet features and a trained MLP head (1280-256-1, dropout 0.35, class-weighted loss). Three inputs are ablated: full image, lesion ROI crop (mask box plus 20\% margin), and mask-guided (dilated lesion full intensity, context dimmed to 25\%). The final model adds three augmented copies per training image and flip test-time augmentation (TTA). A fine-tuned variant unfreezes the last EfficientNet block on ROI inputs, fuses age/sex/localization metadata, and uses balanced sampling with flip TTA. The ensemble averages its probability with the best ML baseline, weight selected on validation ROC-AUC only. A seven-class head is trained identically.
+
+\subsection{Explainable AI and Consistency Audit}
+Grad-CAM \icite{selvaraju2017gradcam} (gradients at the final feature maps) and Integrated Gradients \icite{sundararajan2017ig} (24 steps from an ImageNet-mean baseline) are scored on a balanced test subset (120 malignant, 120 benign) by saliency-inside-mask fraction, pointing-game hit rate \icite{zhang2018pointing} and IoU of the top-20\% saliency region with the mask, comparing full-image and mask-guided classifiers. Grad-CAM likewise inspected focus in our PCOS study \icite{rahamantousif2026pcos}; here it is also scored against masks.
+
+\subsection{Metrics and Experimental Setup}
+Segmentation: Dice, IoU, pixel accuracy, sensitivity, specificity, with 95\% CIs from per-image scores. Classification: accuracy, precision, recall, specificity, F1, ROC-AUC and PR-AUC at the validation threshold; macro averages for seven classes.
+
+\begin{equation}Dice = 2TP / (2TP + FP + FN),   IoU = TP / (TP + FP + FN)\end{equation}
+\begin{equation}\mathrm{Precision} = TP / (TP + FP),   \mathrm{Recall} = TP / (TP + FN)\end{equation}
+Experiments ran CPU-only (4 threads, 7.8 GB RAM; Python 3.12, PyTorch 2.15, scikit-learn 1.10, OpenCV 5.1, seed 42). Frozen-encoder features were cached once (ResNet18 stages, uint8-quantized; EfficientNet-B0 pooled features per variant, including augmented/flipped copies); decoders and heads trained on the caches, and the fine-tuned classifier additionally unfreezes the last block - disclosed because full fine-tuning could change absolute scores. Segmentation trained up to 7 epochs, classification heads up to 60, both early-stopped on validation, following CogniGuard-ML evaluation practice \icite{sadik2026cogniguard}.
+
+\section{Results And Discussion}
+\subsection{Segmentation}
+Table II and Fig. 5 summarize segmentation. U-Net is best: Dice 91.90\% (95\% CI 91.42-92.37\%), IoU 86.09\%, pixel accuracy 95.67\%, sensitivity 91.82\%, specificity 97.84\%. Dice, sensitivity, pixel accuracy and specificity exceed 90\% for every decoder; IoU, the strictest overlap measure, stays below 90\% (about 86\%), consistent with semi-automatic masks and a frozen encoder. The ISIC 2018 Task 1 winner reported thresholded Jaccard 0.802 under a different protocol \icite{codella2019isic}, so values are indicative, not directly comparable.
+
+\begin{table}[!t]\caption{Segmentation Test Results (N=1,431)}\centering\footnotesize
+\begin{tabular}{lccccc}
+\toprule
+Model & Dice \% & IoU \% & PixAcc \% & Sens. \% & Spec. \% \\
+\midrule
+U-Net & 91.90 & 86.09 & 95.67 & 91.82 & 97.84 \\
+Attention U-Net & 91.84 & 86.01 & 95.67 & 91.84 & 97.81 \\
+DeepLabV3+ & 91.40 & 85.34 & 95.48 & 91.71 & 97.16 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{figures/fig_seg_combined.png}
+\caption{(a) Qualitative segmentation (image, reference, three decoders); (b) training loss and validation Dice.}
+\end{figure}
+
+\subsection{Machine-Learning Baselines}
+Table III shows the five ABCD baselines. SVM (RBF) is strongest by validation ROC-AUC (test accuracy 75.05\%, precision 43.11\%, recall 87.46\%, ROC-AUC 0.884). Handcrafted features rival the frozen deep features below, unsurprising as mask shape/color encode the ABCD cues dermatologists use \icite{nachbar1994}. Precision is limited by 19.5\% malignant prevalence: at sensitivity near 85\%, many benign lesions are flagged.
+
+\begin{table}[!t]\caption{Ml Baselines, Binary Test Results (N=1,431)}\centering\footnotesize
+\begin{tabular}{lcccccc}
+\toprule
+Model & Acc. \% & Prec. \% & Rec. \% & Spec. \% & F1 \% & AUC \\
+\midrule
+Logistic Regression & 74.00 & 41.97 & 87.10 & 70.83 & 56.64 & 0.881 \\
+SVM (RBF) & 75.05 & 43.11 & 87.46 & 72.05 & 57.75 & 0.884 \\
+Random Forest & 78.97 & 47.74 & 83.15 & 77.95 & 60.65 & 0.887 \\
+Gradient Boosting & 74.91 & 42.96 & 87.46 & 71.88 & 57.62 & 0.886 \\
+KNN & 72.19 & 40.13 & 86.74 & 68.66 & 54.88 & 0.862 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Deep Classification, Ablation and Ensemble}
+Table IV and Figs. 6-7 report deep classification. ROI is the strongest single deep input (accuracy 80.15\%, ROC-AUC 0.874), ahead of full-image (71.42\%, 0.863) and mask-guided (73.38\%, 0.862); augmentation/TTA gives 74.35\% and 0.862. Fine-tuning on ROI with metadata improves the single model to accuracy 73.03\%, recall 89.61\%, ROC-AUC 0.885. The validation-weighted ensemble with SVM (RBF) is best overall: accuracy 81.83\%, precision 52.16\%, recall 82.08\%, F1 63.79\%, ROC-AUC 0.901. Only ROC-AUC exceeds 0.90: at 19.5\% prevalence, recall near 82\% at specificity near 82\% mathematically caps precision near 52\%. Imbalance handling - explicit in DeepStrokeGuard \icite{mahmud2026deepstrokeguard} - here takes the form of class weighting, balanced sampling and prevalence-aware reporting. Reaching 90\% on all three would likely need higher resolution, external data and stronger backbones, and any such claim needs a leakage audit first \icite{kapoor2023leakage}. The seven-class head reaches 75.96\% accuracy (macro F1 56.27\%; nv recall 88.40\%, df only 35.29\%), reflecting the long tail; prior reports near 88\% used different, not necessarily lesion-disjoint, protocols \icite{ali2022effnet}.
+
+\begin{table}[!t]\caption{Deep Classification And Ensemble, Binary Test Results}\centering\footnotesize
+\begin{tabular}{lcccccc}
+\toprule
+Model & Acc. \% & Prec. \% & Rec. \% & Spec. \% & F1 \% & AUC \\
+\midrule
+EffNet full & 71.42 & 39.38 & 86.38 & 67.80 & 54.10 & 0.863 \\
+EffNet ROI & 80.15 & 49.42 & 76.70 & 80.99 & 60.11 & 0.874 \\
+EffNet mask-guided & 73.38 & 40.96 & 82.80 & 71.09 & 54.80 & 0.862 \\
+EffNet mask-guided aug+TTA & 74.35 & 42.00 & 82.80 & 72.31 & 55.73 & 0.862 \\
+EffNet FT ROI+metadata & 73.03 & 41.19 & 89.61 & 69.01 & 56.43 & 0.885 \\
+Ensemble FT+ML (val-wtd) & 81.83 & 52.16 & 82.08 & 81.77 & 63.79 & 0.901 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{figures/fig_ablation_compact.png}
+\caption{Input-variant ablation (full vs ROI vs mask-guided, with augmentation/TTA); dashed line is the 90\% target.}
+\end{figure}
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{figures/fig_cls_curves.png}
+\caption{(a) Confusion matrices (best ML, mask-guided EfficientNet-B0, ensemble); (b) ROC and precision-recall curves.}
+\end{figure}
+
+\subsection{Explanation Consistency}
+Table V and Figs. 8-9 audit explanations, with a two-sided result. Integrated Gradients improves under mask guidance: inside-mask mass 27.28\% to 31.73\%, top-20\% IoU 11.93\% to 16.31\%. Grad-CAM moves the other way: inside-mask mass 42.52\% (full) to 33.59\%, pointing game 56.25\% to 37.08\%, top-20\% IoU 30.81\% to 21.91\%, plausibly because dimmed context creates an artificial boundary coarse Grad-CAM maps attend to. Mask guidance thus does not automatically make explanations lesion-focused \icite{geirhos2020shortcut}; the audit is what reveals this, and saliency should support, not replace, clinical review.
+
+\begin{table}[!t]\caption{Explanation Consistency (Balanced Test Subset, N=240)}\centering\footnotesize
+\begin{tabular}{lccc}
+\toprule
+Input / Method & Inside \% & Point \% & Top20 IoU \% \\
+\midrule
+Full / Grad-CAM & 42.52 & 56.25 & 30.81 \\
+Full / IG & 27.28 & 37.50 & 11.93 \\
+Mask-guided / Grad-CAM & 33.59 & 37.08 & 21.91 \\
+Mask-guided / IG & 31.73 & 32.08 & 16.31 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{figures/fig_xai_consistency_compact.png}
+\caption{Explanation-consistency metrics by input variant and method.}
+\end{figure}
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{figures/fig_xai_panels.png}
+\caption{Grad-CAM and Integrated Gradients (IG) panels sharing image/mask columns: true malignant, true benign, borderline.}
+\end{figure}
+
+\section{Limitations}
+This is a single public dataset from two source collections, without skin-tone metadata; dermatology AI drops on darker skin and out-of-distribution images \icite{tschandl2019lancet}, \icite{daneshjou2022ddi}, so external multi-site validation is essential and no clinical performance is claimed. Masks are semi-automatic and single-annotator, bounding Dice. Encoders and ablation classifiers use frozen features under CPU constraints (the fine-tuned model unfreezes only the last block); full fine-tuning at higher resolution would likely improve classification, whose accuracy, precision and recall remain below 90\% despite ensemble ROC-AUC above 0.90. Grouping akiec with malignant lesions is a triage simplification. Mask-guided inputs use reference masks; deployment would substitute predicted masks, whose errors propagate. Explanation consistency is necessary, not sufficient, evidence of correct reasoning.
+
+\section{Conclusion And Future Work}
+LesionMask-XAI integrates leakage-aware evaluation, three segmentation decoders, five ABCD baselines, mask-guided EfficientNet-B0 classification, an ensemble and two audited explanation methods on HAM10000. Segmentation reaches Dice 91.90\% with sensitivity, pixel accuracy and specificity above 90\%; classification peaks at ensemble accuracy 81.83\%, precision 52.16\%, recall 82.08\% and ROC-AUC 0.901, so only ROC-AUC crosses 90\% under lesion-disjoint splitting. The audit is mixed - Integrated Gradients improves under mask guidance, Grad-CAM degrades - which is precisely why quantitative auditing matters. Future work: end-to-end fine-tuning, predicted masks in the loop, skin-tone-stratified external validation and triage calibration.
+
+Ethics and data availability. Only public, secondary, de-identified data were used (HAM10000, Harvard Dataverse doi:10.7910/DVN/DBW86T \icite{tschandl2018dataverse}); no patient data were collected and no ethics approval was required. Code, splits, metrics and figures accompany this paper. The system is a research benchmark, not a medical device, and must not be used for diagnosis.
+
+\section*{References}
+\fontsize{8}{10}\selectfont
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:siegel2024}{}[1] R. L. Siegel, A. N. Giaquinto, and A. Jemal, ``Cancer statistics, 2024," CA: A Cancer Journal for Clinicians, vol. 74, no. 1, pp. 12–49, Jan.–Feb. 2024, doi: 10.3322/caac.21820.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:nachbar1994}{}[2] F. Nachbar, W. Stolz, T. Merkle, A. B. Cognetta, T. Vogt, M. Landthaler, P. Bilek, O. Braun-Falco, and G. Plewig, ``The ABCD rule of dermatoscopy: High prospective value in the diagnosis of doubtful melanocytic skin lesions," Journal of the American Academy of Dermatology, vol. 30, no. 4, pp. 551–559, 1994, doi: 10.1016/S0190-9622(94)70061-3.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:esteva2017}{}[3] A. Esteva, B. Kuprel, R. A. Novoa, J. Ko, S. M. Swetter, H. M. Blau, and S. Thrun, ``Dermatologist-level classification of skin cancer with deep neural networks," Nature, vol. 542, no. 7639, pp. 115–118, Feb. 2017, doi: 10.1038/nature21056.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:haenssle2018}{}[4] H. A. Haenssle et al., ``Man against machine: Diagnostic performance of a deep learning convolutional neural network for dermoscopic melanoma recognition in comparison to 58 dermatologists," Annals of Oncology, vol. 29, no. 8, pp. 1836–1842, Aug. 2018, doi: 10.1093/annonc/mdy166.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:tschandl2019lancet}{}[5] P. Tschandl et al., ``Comparison of the accuracy of human readers versus machine-learning algorithms for pigmented skin lesion classification: An open, web-based, international, diagnostic study," The Lancet Oncology, vol. 20, no. 7, pp. 938–947, Jul. 2019, doi: 10.1016/S1470-2045(19)30333-X.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:tschandl2020natmed}{}[6] P. Tschandl, C. Rinner, Z. Apalla, G. Argenziano, N. Codella, A. Halpern, M. Janda, A. Lallas, C. Longo, J. Malvehy, J. Paoli, S. Puig, C. Rosendahl, H. P. Soyer, I. Zalaudek, and H. Kittler, ``Human–computer collaboration for skin cancer recognition," Nature Medicine, vol. 26, no. 8, pp. 1229–1234, Aug. 2020, doi: 10.1038/s41591-020-0942-0.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:tschandl2018ham}{}[7] P. Tschandl, C. Rosendahl, and H. Kittler, ``The HAM10000 dataset, a large collection of multi-source dermatoscopic images of common pigmented skin lesions," Scientific Data, vol. 5, Art. no. 180161, Aug. 2018, doi: 10.1038/sdata.2018.161.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:kapoor2023leakage}{}[8] S. Kapoor and A. Narayanan, ``Leakage and the reproducibility crisis in machine-learning-based science," Patterns, vol. 4, no. 9, Art. no. 100804, Sep. 2023, doi: 10.1016/j.patter.2023.100804.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:rahamantousif2026pcos}{}[9] M. A. Rahaman, S. N. Tousif, and S. F. Sadik, ``Leakage-aware explainable deep learning for polycystic ovary syndrome detection from ultrasound images: A duplicate-audited benchmark," in Proc. 2026 International Conference on Technology Research \& Innovation (ICTRI 2026), New York, USA, 2026. (Companion manuscript.)\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:sadik2026cogniguard}{}[10] S. F. Sadik, F. J. Safa, M. P. Hasan, M. F. Mahamud, M. M. Uday, and M. A. Rahaman, ``CogniGuard-ML: A leakage-resistant explainable AutoML framework for early cognitive function decline risk prediction using population health data," in Proc. 2026 IEEE 29th International Conference on Computer and Information Technology (ICCIT 2026), 2026, Paper ID 264.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:codella2019isic}{}[11] N. Codella, V. Rotemberg, P. Tschandl, M. E. Celebi, S. Dusza, D. Gutman, B. Helba, A. Kalloo, K. Liopyris, M. Marchetti, H. Kittler, and A. Halpern, ``Skin lesion analysis toward melanoma detection 2018: A challenge hosted by the International Skin Imaging Collaboration (ISIC)," arXiv:1902.03368 [cs.CV], 2019.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:tschandl2018dataverse}{}[12] P. Tschandl, ``The HAM10000 dataset, a large collection of multi-source dermatoscopic images of common pigmented skin lesions," Harvard Dataverse, 2018, doi: 10.7910/DVN/DBW86T.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:ali2022effnet}{}[13] K. Ali, Z. A. Shaikh, A. A. Khan, and A. A. Laghari, ``Multiclass skin cancer classification using EfficientNets — A first step towards preventing skin cancer," Neuroscience Informatics, vol. 2, Art. no. 100034, 2022, doi: 10.1016/j.neuri.2021.100034.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:ronneberger2015unet}{}[14] O. Ronneberger, P. Fischer, and T. Brox, ``U-Net: Convolutional networks for biomedical image segmentation," in Proc. MICCAI 2015, Lecture Notes in Computer Science, vol. 9351, Springer, 2015, pp. 234–241, doi: 10.1007/978-3-319-24574-4\_28.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:oktay2018attunet}{}[15] O. Oktay et al., ``Attention U-Net: Learning where to look for the pancreas," arXiv:1804.03999 [cs.CV], 2018.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:chen2018deeplab}{}[16] L.-C. Chen, Y. Zhu, G. Papandreou, F. Schroff, and H. Adam, ``Encoder-decoder with atrous separable convolution for semantic image segmentation," in Proc. European Conference on Computer Vision (ECCV), 2018, pp. 801–818.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:tschandl2019cbm}{}[17] P. Tschandl, C. Sinz, and H. Kittler, ``Domain-specific classification-pretrained fully convolutional network encoders for skin lesion segmentation," Computers in Biology and Medicine, vol. 104, pp. 111–116, Jan. 2019, doi: 10.1016/j.compbiomed.2018.11.010.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:selvaraju2017gradcam}{}[18] R. R. Selvaraju, M. Cogswell, A. Das, R. Vedantam, D. Parikh, and D. Batra, ``Grad-CAM: Visual explanations from deep networks via gradient-based localization," in Proc. IEEE International Conference on Computer Vision (ICCV), 2017, pp. 618–626, doi: 10.1109/ICCV.2017.74.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:sundararajan2017ig}{}[19] M. Sundararajan, A. Taly, and Q. Yan, ``Axiomatic attribution for deep networks," in Proc. 34th International Conference on Machine Learning (ICML), PMLR 70, 2017. arXiv:1703.01365.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:zhang2018pointing}{}[20] J. Zhang, S. A. Bargal, Z. Lin, J. Brandt, X. Shen, and S. Sclaroff, ``Top-down neural attention by excitation backprop," International Journal of Computer Vision, vol. 126, no. 10, pp. 1084–1102, Oct. 2018, doi: 10.1007/s11263-017-1059-x.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:geirhos2020shortcut}{}[21] R. Geirhos, J.-H. Jacobsen, C. Michaelis, R. Zemel, W. Brendel, M. Bethge, and F. A. Wichmann, ``Shortcut learning in deep neural networks," Nature Machine Intelligence, vol. 2, no. 11, pp. 665–673, Nov. 2020, doi: 10.1038/s42256-020-00257-z.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:daneshjou2022ddi}{}[22] R. Daneshjou et al., ``Disparities in dermatology AI performance on a diverse, curated clinical image set," Science Advances, vol. 8, no. 31, Art. no. eabq6147, Aug. 2022, doi: 10.1126/sciadv.abq6147.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:mahmud2026deepstrokeguard}{}[23] S. A. Mahmud, M. S. Ahmed, M. F. Jaman, M. A. Rahaman, M. M. Islam, and S. F. Sadik, ``DeepStrokeGuard: Explainable and deployable deep learning for brain stroke detection with class imbalance handling," in Proc. 2026 International Conference on Power, Electronics, Communications, Computing, and Intelligent Infrastructure (PECCII 2026), IEEE, 2026, doi: 10.1109/PECCII70991.2026.11661895.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:lee1997dullrazor}{}[24] T. Lee, V. Ng, R. Gallagher, A. Coldman, and D. McLean, ``Dullrazor®: A software approach to hair removal from images," Computers in Biology and Medicine, vol. 27, no. 6, pp. 533–543, Nov. 1997, doi: 10.1016/S0010-4825(97)00020-6.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:finlayson2004shades}{}[25] G. D. Finlayson and E. Trezzi, ``Shades of gray and colour constancy," in Proc. IS\&T/SID Twelfth Color Imaging Conference, Scottsdale, AZ, USA, Nov. 2004, pp. 37–41.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:ojala2002lbp}{}[26] T. Ojala, M. Pietikäinen, and T. Mäenpää, ``Multiresolution gray-scale and rotation invariant texture classification with local binary patterns," IEEE Transactions on Pattern Analysis and Machine Intelligence, vol. 24, no. 7, pp. 971–987, Jul. 2002, doi: 10.1109/TPAMI.2002.1017623.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:haralick1973glcm}{}[27] R. M. Haralick, K. Shanmugam, and I. Dinstein, ``Textural features for image classification," IEEE Transactions on Systems, Man, and Cybernetics, vol. SMC-3, no. 6, pp. 610–621, Nov. 1973, doi: 10.1109/TSMC.1973.4309314.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:dalal2005hog}{}[28] N. Dalal and B. Triggs, ``Histograms of oriented gradients for human detection," in Proc. IEEE Computer Society Conference on Computer Vision and Pattern Recognition (CVPR), vol. 1, 2005, pp. 886–893, doi: 10.1109/CVPR.2005.177.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:jaman2026codemixed}{}[29] M. F. Jaman, S. A. Mahmud, M. A. Rahaman, M. M. Islam, S. S. Shouma, and S. Ahmed, ``Code-mixed Bangla-English sentiment and emotion analysis in YouTube news comments: A tailored machine learning approach," in Proc. ICEFRONT 2026, Mawlana Bhashani Science and Technology University (MBSTU), 2026, Paper ID 327. (Accepted.)\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:he2016resnet}{}[30] K. He, X. Zhang, S. Ren, and J. Sun, ``Deep residual learning for image recognition," in Proc. IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2016, pp. 770–778, doi: 10.1109/CVPR.2016.90.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:milletari2016vnet}{}[31] F. Milletari, N. Navab, and S.-A. Ahmadi, ``V-Net: Fully convolutional neural networks for volumetric medical image segmentation," in Proc. Fourth International Conference on 3D Vision (3DV), 2016, pp. 565–571. arXiv:1606.04797.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:tan2019effnet}{}[32] M. Tan and Q. V. Le, ``EfficientNet: Rethinking model scaling for convolutional neural networks," in Proc. 36th International Conference on Machine Learning (ICML), PMLR 97, 2019, pp. 6105–6114. arXiv:1905.11946.\par\vspace{1pt}
+\end{document}
